@@ -3,6 +3,7 @@
   "version": "dev-main",
   "description": "Profile, branch, revision, and activation domain for init/website-builder.",
   "type": "library",
+  "abandoned": "init/website-builder",
   "license": "MIT",
   "authors": [
     {

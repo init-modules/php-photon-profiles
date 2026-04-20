@@ -2,6 +2,11 @@
 
 Profile, branch, revision, and activation domain for init/website-builder.
 
+> Deprecated: profile versioning now lives in `init/website-builder` under
+> `Init\WebsiteBuilder\Profiles`. Keep this package only for legacy consumers
+> that still reference the standalone `Init\WebsiteBuilderProfiles` namespace.
+> New integrations should depend on `init/website-builder` directly.
+
 ## Назначение
 
 init/website-builder-profiles — Laravel/Composer package; Website Builder integration or runtime layer. Пакет подключается как отдельный Composer-модуль и держит свою область ответственности внутри namespace <code>Init\WebsiteBuilderProfiles\</code>.

@@ -276,17 +276,22 @@ class WebsiteProfileManager
         array $actor = [],
         string $message = 'Profile update',
         array $changeSummary = [],
+        ?string $expectedHeadRevisionId = null,
     ): array {
-        return DB::transaction(function () use ($workspace, $tree, $actor, $message, $changeSummary): array {
+        return DB::transaction(function () use ($workspace, $tree, $actor, $message, $changeSummary, $expectedHeadRevisionId): array {
             if ($workspace->revisionId !== null || $workspace->readonly) {
                 throw new ProfileRevisionReadonlyException('Historical revisions are readonly.');
             }
 
             $profile = $this->profile($workspace->profileId);
-            $branch = $this->branch((string) $profile->getKey(), $workspace->branch);
+            $branch = $this->branch((string) $profile->getKey(), $workspace->branch, true);
 
             if ((bool) $branch->is_locked) {
                 throw new LockedProfileBranchException("Branch [{$branch->name}] is locked.");
+            }
+
+            if ($expectedHeadRevisionId !== null && $expectedHeadRevisionId !== (string) $branch->head_revision_id) {
+                throw new ProfileBranchHeadMismatchException($expectedHeadRevisionId, (string) $branch->head_revision_id);
             }
 
             $revision = $this->createRevision(
@@ -315,7 +320,7 @@ class WebsiteProfileManager
     {
         return DB::transaction(function () use ($profileId, $locked): array {
             $profile = $this->profile($profileId);
-            $branch = $this->branch((string) $profile->getKey(), 'main');
+            $branch = $this->branch((string) $profile->getKey(), 'main', true);
 
             $profile->forceFill(['main_branch_locked' => $locked])->save();
             $branch->forceFill(['is_locked' => $locked])->save();
@@ -390,8 +395,7 @@ class WebsiteProfileManager
             $expectedTargetHeadRevisionId,
         ): array {
             $profile = $this->profile($profileId);
-            $source = $this->branch((string) $profile->getKey(), $sourceBranch);
-            $target = $this->branch((string) $profile->getKey(), $targetBranch);
+            [$source, $target] = $this->lockedBranchesForMerge((string) $profile->getKey(), $sourceBranch, $targetBranch);
 
             if ((bool) $target->is_locked) {
                 throw new LockedProfileBranchException("Branch [{$target->name}] is locked.");
@@ -445,18 +449,46 @@ class WebsiteProfileManager
         return $profile;
     }
 
-    protected function branch(string $profileId, string $branchName): WebsiteProfileBranch
+    protected function branch(string $profileId, string $branchName, bool $lockForUpdate = false): WebsiteProfileBranch
     {
-        $branch = WebsiteProfileBranch::query()
+        $query = WebsiteProfileBranch::query()
             ->where('profile_id', $profileId)
-            ->where('name', $branchName)
-            ->first();
+            ->where('name', $branchName);
+
+        if ($lockForUpdate) {
+            $query->lockForUpdate();
+        }
+
+        $branch = $query->first();
 
         if (! $branch instanceof WebsiteProfileBranch) {
             throw new ProfileWorkspaceNotFoundException('Website profile branch not found.');
         }
 
         return $branch;
+    }
+
+    /**
+     * @return array{0: WebsiteProfileBranch, 1: WebsiteProfileBranch}
+     */
+    protected function lockedBranchesForMerge(string $profileId, string $sourceBranch, string $targetBranch): array
+    {
+        $branches = WebsiteProfileBranch::query()
+            ->where('profile_id', $profileId)
+            ->whereIn('name', array_values(array_unique([$sourceBranch, $targetBranch])))
+            ->orderBy('name')
+            ->lockForUpdate()
+            ->get()
+            ->keyBy('name');
+
+        $source = $branches->get($sourceBranch);
+        $target = $branches->get($targetBranch);
+
+        if (! $source instanceof WebsiteProfileBranch || ! $target instanceof WebsiteProfileBranch) {
+            throw new ProfileWorkspaceNotFoundException('Website profile branch not found.');
+        }
+
+        return [$source, $target];
     }
 
     protected function revision(string $profileId, string $revisionId): WebsiteProfileRevision
@@ -599,4 +631,3 @@ class WebsiteProfileManager
         ];
     }
 }
-
