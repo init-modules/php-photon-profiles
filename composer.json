@@ -1,50 +1,48 @@
 {
-  "name": "init/website-builder-profiles",
-  "version": "dev-main",
-  "description": "Profile, branch, revision, and activation domain for init/website-builder.",
-  "type": "library",
-  "abandoned": "init/website-builder",
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "Init Modules",
-      "email": "dev@init-modules.com"
-    }
-  ],
-  "repositories": [
-    {
-      "type": "composer",
-      "url": "https://satis.init.red"
-    }
-  ],
-  "require": {
-    "php": "^8.4",
-    "init/website-builder": "dev-main || ^1.0",
-    "laravel/framework": "^12.0",
-    "spatie/laravel-package-tools": "^1.16"
-  },
-  "autoload": {
-    "psr-4": {
-      "Init\\WebsiteBuilderProfiles\\": "src/"
-    }
-  },
-  "extra": {
-    "laravel": {
-      "providers": [
-        "Init\\WebsiteBuilderProfiles\\RootServiceProvider"
-      ]
-    }
-  },
-  "minimum-stability": "stable",
-  "prefer-stable": true,
-  "autoload-dev": {
-    "psr-4": {
-      "Tests\\": "tests/"
-    }
-  },
-  "require-dev": {
-    "orchestra/testbench": "^10.0",
-    "pestphp/pest": "^4.2",
-    "pestphp/pest-plugin-laravel": "^4.0"
-  }
+	"name": "init/website-builder-profiles",
+	"version": "dev-main",
+	"description": "Profile, branch, revision, and activation domain for init/website-builder.",
+	"type": "library",
+	"abandoned": "init/website-builder",
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Init Modules",
+			"email": "dev@init-modules.com"
+		}
+	],
+	"repositories": [
+		{
+			"type": "composer",
+			"url": "https://satis.init.red"
+		}
+	],
+	"require": {
+		"php": "^8.4",
+		"init/website-builder": "dev-main || ^1.0",
+		"laravel/framework": "^12.0",
+		"spatie/laravel-package-tools": "^1.16"
+	},
+	"autoload": {
+		"psr-4": {
+			"Init\\WebsiteBuilderProfiles\\": "src/"
+		}
+	},
+	"extra": {
+		"laravel": {
+			"providers": ["Init\\WebsiteBuilderProfiles\\RootServiceProvider"]
+		}
+	},
+	"minimum-stability": "stable",
+	"prefer-stable": true,
+	"autoload-dev": {
+		"psr-4": {
+			"Tests\\": "tests/"
+		}
+	},
+	"require-dev": {
+		"orchestra/testbench": "^10.0",
+		"pestphp/pest": "^4.2",
+		"pestphp/pest-plugin-laravel": "^4.0"
+	}
 }
