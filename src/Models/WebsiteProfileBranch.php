@@ -1,6 +1,6 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Models;
+namespace Init\PhotonProfiles\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
@@ -10,7 +10,7 @@ class WebsiteProfileBranch extends Model
 {
     use HasUuids;
 
-    protected $table = 'website_builder_profile_branches';
+    protected $table = 'photon_profile_branches';
 
     protected $fillable = [
         'profile_id',

@@ -1,14 +1,14 @@
 {
-	"name": "init/website-builder-profiles",
+	"name": "init/photon-profiles",
 	"version": "dev-main",
-	"description": "Profile, branch, revision, and activation domain for init/website-builder.",
+	"description": "Profile, branch, revision, and activation domain for init/photon.",
 	"type": "library",
-	"abandoned": "init/website-builder",
+	"abandoned": "init/photon",
 	"license": "MIT",
 	"authors": [
 		{
-			"name": "Init Modules",
-			"email": "dev@init-modules.com"
+			"name": "Init",
+			"email": "dev@init.com"
 		}
 	],
 	"repositories": [
@@ -19,18 +19,18 @@
 	],
 	"require": {
 		"php": "^8.4",
-		"init/website-builder": "dev-main || ^1.0",
+		"init/photon": "dev-main || ^1.0",
 		"laravel/framework": "^12.0",
 		"spatie/laravel-package-tools": "^1.16"
 	},
 	"autoload": {
 		"psr-4": {
-			"Init\\WebsiteBuilderProfiles\\": "src/"
+			"Init\\PhotonProfiles\\": "src/"
 		}
 	},
 	"extra": {
 		"laravel": {
-			"providers": ["Init\\WebsiteBuilderProfiles\\RootServiceProvider"]
+			"providers": ["Init\\PhotonProfiles\\RootServiceProvider"]
 		}
 	},
 	"minimum-stability": "stable",

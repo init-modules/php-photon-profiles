@@ -8,10 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('website_builder_profile_branches', function (Blueprint $table): void {
+        Schema::create('photon_profile_branches', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->foreignUuid('profile_id')
-                ->constrained('website_builder_profiles')
+                ->constrained('photon_profiles')
                 ->cascadeOnDelete();
             $table->string('name');
             $table->uuid('head_revision_id')->nullable();
@@ -23,14 +23,14 @@ return new class extends Migration
             $table->json('meta')->nullable();
             $table->timestamps();
 
-            $table->unique(['profile_id', 'name'], 'wb_profile_branches_profile_name_unique');
-            $table->index(['profile_id', 'is_main'], 'wb_profile_branches_profile_main_idx');
+            $table->unique(['profile_id', 'name'], 'photon_profile_branches_profile_name_unique');
+            $table->index(['profile_id', 'is_main'], 'photon_profile_branches_profile_main_idx');
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('website_builder_profile_branches');
+        Schema::dropIfExists('photon_profile_branches');
     }
 };
 

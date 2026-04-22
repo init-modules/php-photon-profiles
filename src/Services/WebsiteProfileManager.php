@@ -1,20 +1,20 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Services;
+namespace Init\PhotonProfiles\Services;
 
 use Illuminate\Support\Facades\DB;
-use Init\WebsiteBuilderProfiles\Data\WebsiteProfileSource;
-use Init\WebsiteBuilderProfiles\Data\WebsiteProfileWorkspace;
-use Init\WebsiteBuilderProfiles\Exceptions\LockedProfileBranchException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileBranchAlreadyExistsException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileBranchHeadMismatchException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileRevisionReadonlyException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileWorkspaceNotFoundException;
-use Init\WebsiteBuilderProfiles\Models\WebsiteProfile;
-use Init\WebsiteBuilderProfiles\Models\WebsiteProfileActivation;
-use Init\WebsiteBuilderProfiles\Models\WebsiteProfileBranch;
-use Init\WebsiteBuilderProfiles\Models\WebsiteProfileRevision;
-use Init\WebsiteBuilderProfiles\Support\WebsiteProfileTree;
+use Init\PhotonProfiles\Data\WebsiteProfileSource;
+use Init\PhotonProfiles\Data\WebsiteProfileWorkspace;
+use Init\PhotonProfiles\Exceptions\LockedProfileBranchException;
+use Init\PhotonProfiles\Exceptions\ProfileBranchAlreadyExistsException;
+use Init\PhotonProfiles\Exceptions\ProfileBranchHeadMismatchException;
+use Init\PhotonProfiles\Exceptions\ProfileRevisionReadonlyException;
+use Init\PhotonProfiles\Exceptions\ProfileWorkspaceNotFoundException;
+use Init\PhotonProfiles\Models\WebsiteProfile;
+use Init\PhotonProfiles\Models\WebsiteProfileActivation;
+use Init\PhotonProfiles\Models\WebsiteProfileBranch;
+use Init\PhotonProfiles\Models\WebsiteProfileRevision;
+use Init\PhotonProfiles\Support\WebsiteProfileTree;
 
 class WebsiteProfileManager
 {
@@ -568,7 +568,7 @@ class WebsiteProfileManager
 
     protected function activationKey(): string
     {
-        return (string) config('website-builder-profiles.activation_key', 'public-site');
+        return (string) config('photon-profiles.activation_key', 'public-site');
     }
 
     /**

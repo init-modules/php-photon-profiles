@@ -1,15 +1,15 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Http\Support;
+namespace Init\PhotonProfiles\Http\Support;
 
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
-use Init\WebsiteBuilderProfiles\Exceptions\LockedProfileBranchException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileBranchAlreadyExistsException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileBranchDirectWritesForbiddenException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileBranchHeadMismatchException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileRevisionReadonlyException;
-use Init\WebsiteBuilderProfiles\Exceptions\ProfileWorkspaceNotFoundException;
+use Init\PhotonProfiles\Exceptions\LockedProfileBranchException;
+use Init\PhotonProfiles\Exceptions\ProfileBranchAlreadyExistsException;
+use Init\PhotonProfiles\Exceptions\ProfileBranchDirectWritesForbiddenException;
+use Init\PhotonProfiles\Exceptions\ProfileBranchHeadMismatchException;
+use Init\PhotonProfiles\Exceptions\ProfileRevisionReadonlyException;
+use Init\PhotonProfiles\Exceptions\ProfileWorkspaceNotFoundException;
 use InvalidArgumentException;
 use Throwable;
 
@@ -24,9 +24,9 @@ trait InteractsWithWebsiteProfileHttp
 
         if ($user === null) {
             return [
-                'id' => 'website-builder-system',
+                'id' => 'photon-system',
                 'type' => 'system',
-                'label' => 'Website Builder',
+                'label' => 'Photon',
             ];
         }
 

@@ -8,10 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('website_builder_profile_activations', function (Blueprint $table): void {
+        Schema::create('photon_profile_activations', function (Blueprint $table): void {
             $table->string('key')->primary();
             $table->foreignUuid('profile_id')
-                ->constrained('website_builder_profiles')
+                ->constrained('photon_profiles')
                 ->cascadeOnDelete();
             $table->string('branch_name')->default('main');
             $table->uuid('revision_id')->nullable();
@@ -22,7 +22,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('website_builder_profile_activations');
+        Schema::dropIfExists('photon_profile_activations');
     }
 };
 

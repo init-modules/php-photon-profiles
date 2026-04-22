@@ -1,13 +1,13 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Models;
+namespace Init\PhotonProfiles\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class WebsiteProfileActivation extends Model
 {
-    protected $table = 'website_builder_profile_activations';
+    protected $table = 'photon_profile_activations';
 
     protected $primaryKey = 'key';
 

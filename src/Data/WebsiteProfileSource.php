@@ -1,6 +1,6 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Data;
+namespace Init\PhotonProfiles\Data;
 
 readonly class WebsiteProfileSource
 {

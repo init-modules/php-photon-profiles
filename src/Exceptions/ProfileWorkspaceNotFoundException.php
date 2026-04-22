@@ -1,6 +1,6 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Exceptions;
+namespace Init\PhotonProfiles\Exceptions;
 
 use RuntimeException;
 

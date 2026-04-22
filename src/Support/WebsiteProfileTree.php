@@ -1,6 +1,6 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Support;
+namespace Init\PhotonProfiles\Support;
 
 class WebsiteProfileTree
 {

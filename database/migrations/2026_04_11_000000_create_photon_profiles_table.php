@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('website_builder_profiles', function (Blueprint $table): void {
+        Schema::create('photon_profiles', function (Blueprint $table): void {
             $table->uuid('id')->primary();
             $table->string('key')->nullable()->unique();
             $table->string('name');
@@ -23,7 +23,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('website_builder_profiles');
+        Schema::dropIfExists('photon_profiles');
     }
 };
 

@@ -1,13 +1,13 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Http\Controllers;
+namespace Init\PhotonProfiles\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Init\WebsiteBuilderProfiles\Data\WebsiteProfileWorkspace;
-use Init\WebsiteBuilderProfiles\Http\Support\InteractsWithWebsiteProfileHttp;
-use Init\WebsiteBuilderProfiles\Services\WebsiteProfileManager;
+use Init\PhotonProfiles\Data\WebsiteProfileWorkspace;
+use Init\PhotonProfiles\Http\Support\InteractsWithWebsiteProfileHttp;
+use Init\PhotonProfiles\Services\WebsiteProfileManager;
 use Throwable;
 
 class ActivateWebsiteProfileController extends Controller

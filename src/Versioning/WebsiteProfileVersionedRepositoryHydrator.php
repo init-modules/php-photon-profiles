@@ -1,15 +1,15 @@
 <?php
 
-namespace Init\WebsiteBuilderProfiles\Versioning;
+namespace Init\PhotonProfiles\Versioning;
 
 use DateTimeImmutable;
 use Init\VersionedState\Domain\Actor;
 use Init\VersionedState\Domain\BranchRef;
 use Init\VersionedState\Domain\Revision;
 use Init\VersionedState\Domain\VersionedRepository;
-use Init\WebsiteBuilderProfiles\Models\WebsiteProfileBranch;
-use Init\WebsiteBuilderProfiles\Models\WebsiteProfileRevision;
-use Init\WebsiteBuilderProfiles\Support\WebsiteProfileTree;
+use Init\PhotonProfiles\Models\WebsiteProfileBranch;
+use Init\PhotonProfiles\Models\WebsiteProfileRevision;
+use Init\PhotonProfiles\Support\WebsiteProfileTree;
 
 class WebsiteProfileVersionedRepositoryHydrator
 {
