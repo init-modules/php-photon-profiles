@@ -1,0 +1,7 @@
+{
+	"project_slug": "photon-profiles",
+	"name": "init/photon-profiles",
+	"entry_type": "package",
+	"scope": "package:init/photon-profiles",
+	"package_name": "init/photon-profiles"
+}
